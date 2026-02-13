@@ -1,2 +1,2 @@
 # TFM-UMCUtrecht
-Code for my mather thesys at the UMC Utrecht 
+Code for my mather thesis at the UMC Utrecht 
