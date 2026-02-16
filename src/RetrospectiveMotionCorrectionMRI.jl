@@ -1,6 +1,17 @@
 module RetrospectiveMotionCorrectionMRI
 
-using LinearAlgebra, AbstractLinearOperators, FastSolversForWeightedTV, AbstractProximableFunctions, UtilitiesForMRI, SparseArrays
+using LinearAlgebra, SparseArrays, Reexport
+
+include("AbstractLinearOperators/src/AbstractLinearOperators.jl")
+include("UtilitiesForMRI/src/UtilitiesForMRI.jl")
+include("AbstractProximableFunctions/src/AbstractProximableFunctions.jl")
+include("FastSolversForWeightedTV/src/FastSolversForWeightedTV.jl")
+
+
+@reexport using .UtilitiesForMRI
+@reexport using .AbstractLinearOperators
+@reexport using .AbstractProximableFunctions
+@reexport using .FastSolversForWeightedTV
 
 const RealOrComplex{T<:Real} = Union{T,Complex{T}}
 
