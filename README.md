@@ -1,2 +1,3 @@
-# TFM-UMCUtrecht
-Code for my mather thesis at the UMC Utrecht 
+# RetrospectiveMotionCorrectionMRI
+
+Collection of scripts for deblurring 3D MRI images affected by rigid-body motion artifacts.
