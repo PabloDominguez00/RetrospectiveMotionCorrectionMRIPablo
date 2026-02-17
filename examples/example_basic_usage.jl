@@ -1,30 +1,48 @@
-using RetrospectiveMotionCorrectionMRI, LinearAlgebra, PythonPlot
+# Load modules
+using RetrospectiveMotionCorrectionMRI, FastSolversForWeightedTV, UtilitiesForMRI, AbstractProximableFunctions, LinearAlgebra, PythonPlot
 
 # Spatial geometry
-fov = (1f0, 2f0, 2f0)
-n = (64, 64, 64)
-o = (0.5f0, 1f0, 1f0)
+fov = (1f0, 2f0, 2f0)   # Create the FOV in 3D
+n = (64, 64, 64)        # Create the 3D space dimensions
+o = (0.5f0, 1f0, 1f0)   # Create the origin coordinates
 X = spatial_geometry(fov, n; origin=o)
 
+@info "Debug message"
+
+# ----------------------------------------------------
+
 # k-space trajectory (Cartesian dense sampling)
-phase_encoding = (1, 2)
-K = kspace_sampling(X, phase_encoding)
+phase_encoding = (1, 2)                 # Indicates which spatial dimensions are phase-encoded (Cartesian sampling)
+
+K = kspace_sampling(X, phase_encoding)  # Generates the Cartesian k-space sampling trajectory associated with X
+
 nt, nk = size(K)
 
+# ----------------------------------------------------
 # Fourier operator
+# Creates a non-uniform Fourier linear operator F.
+# Motion is incorporated later via F(θ).
 F = nfft_linop(X, K)
+
+# ----------------------------------------------------
 
 # Setting image ground-truth (= not motion corrupted)
 ground_truth = zeros(ComplexF32, n)
 ground_truth[33-10:33+10, 33-10:33+10, 33-10:33+10] .= 1
+
+# ----------------------------------------------------
 
 # Setting simple rigid motion parameters
 nt, _ = size(K)
 θ_true = zeros(Float32, nt, 6)
 θ_true[div(nt,2)+51:end,:] .= reshape([0.0f0, 0.0f0, 0.0f0, Float32(pi)/180*10, 0f0, 0f0], 1, 6)
 
+# ----------------------------------------------------
+
 # Motion-corrupted data
 d = F(θ_true)*ground_truth
+
+# ----------------------------------------------------
 
 # Optimization options:
     ## Image reconstruction options
@@ -47,8 +65,12 @@ d = F(θ_true)*ground_truth
     ## Overall options
     options = motion_correction_options(; image_reconstruction_options=opt_imrecon, parameter_estimation_options=opt_parest, niter=40, verbose=true, fun_history=true)
 
+# ----------------------------------------------------
+
 # Conventional reconstruction
 u_conventional = F'*d
+
+# ----------------------------------------------------
 
 # Motion-corrected reconstruction
 θ0 = zeros(Float32, length(ti), 6)
@@ -56,8 +78,10 @@ u0 = zeros(ComplexF32, n)
 u, θ = motion_corrected_reconstruction(F, d, u0, θ0, options)
 θ = reshape(Ip*vec(θ), length(t), 6)
 
+# ----------------------------------------------------
+
 # Plotting
-    ## Image
+    # Image
     figure()
     x, y, _ = coord(X)
     extent = (x[1], x[end], y[1], y[end])
@@ -72,7 +96,11 @@ u, θ = motion_corrected_reconstruction(F, d, u0, θ0, options)
     imshow(abs.(ground_truth[:, end:-1:1, 33])'; vmin=vmin, vmax=vmax, extent=extent)
     title("Ground-truth")
 
-    ## Motion parameters
+    # Motion parameters
     figure()
-    plot(θ[:, 4])
-    plot(θ_true[:, 4])
+    plot(θ[:, 4], label="Estimated")
+    plot(θ_true[:, 4], label="Real")
+    legend()
+    xlabel("Time")
+    ylabel("Rotation (rad)")
+    title("Movement stimation")

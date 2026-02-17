@@ -1,2 +1,50 @@
 .CondaPkg
 .vscode
+#######################################
+# Julia
+#######################################
+
+# Compiled cache
+*.ji
+
+# Coverage files
+*.cov
+*.mem
+
+# Build artifacts
+deps/
+build/
+
+# Scratch spaces
+scratch/
+
+# Local Julia preferences (no reproducibles)
+LocalPreferences.toml
+
+#######################################
+# VS Code
+#######################################
+
+.vscode/
+
+#######################################
+# OS files
+#######################################
+
+.DS_Store
+Thumbs.db
+
+#######################################
+# Temporary files
+#######################################
+
+*~
+*.swp
+*.swo
+*.tmp
+
+#######################################
+# NFS temporary files (importante en tu caso)
+#######################################
+
+.nfs*
