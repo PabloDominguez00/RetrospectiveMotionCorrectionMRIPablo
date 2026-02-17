@@ -1,5 +1,5 @@
 # Load modules
-using RetrospectiveMotionCorrectionMRI, FastSolversForWeightedTV, UtilitiesForMRI, AbstractProximableFunctions, LinearAlgebra, PythonPlot
+using RetrospectiveMotionCorrectionMRI, LinearAlgebra, PythonPlot
 
 # Spatial geometry
 fov = (1f0, 2f0, 2f0)   # Create the FOV in 3D
