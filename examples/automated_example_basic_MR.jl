@@ -95,9 +95,10 @@ function main()
                 L = 4f0*sum(1 ./h.^2) # Tweek
                 opt_inner = FISTA_options(L; Nesterov=true, niter=10) 
 
-                # Controls the value of P, 
-                # The lower the number less restriction to the edges
-                # The higher more restriction to them
+                # L2 controls the value of η
+                # Lower values make the regularization more edge-aware
+                # Higher values reduce edge selectivity,
+                # resulting in a smoother and blurrier image
                 η = iter_l2*(1f-2*structural_mean(ground_truth))   # Tweek. 
                 @info "eta: " * string(η)
                 P = structural_weight(ground_truth; η=η) # reference guide
