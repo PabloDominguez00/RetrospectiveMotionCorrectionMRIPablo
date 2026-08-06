@@ -1,0 +1,10 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		}
+	],
+	"settings": {
+		"julia.environmentPath": "/home/pdomingu/Desktop/Julia/TFM/scripts"
+	}
+}
